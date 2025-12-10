@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Fathima</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div id="particles-container"></div>
+    <div id="main-container">
+        <!-- Audio Control -->
+        <button id="music-toggle" aria-label="Toggle Music">
+            🎵
+        </button>
+        <audio id="bg-music" loop>
+            <source src="assets/audio/bg_music.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+
+        <!-- Intro Scene: Cake and Candles -->
+        <section id="intro-scene">
+            <h1 class="title">Happy Birthday <br> <span class="highlight">Fathima</span></h1>
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="plate"></div>
+                    <div class="layer layer-bottom"></div>
+                    <div class="layer layer-middle"></div>
+                    <div class="layer layer-top"></div>
+                    <div class="icing"></div>
+                    <div class="drip drip1"></div>
+                    <div class="drip drip2"></div>
+                    <div class="drip drip3"></div>
+                    <div class="candle">
+                        <div class="flame" id="flame"></div>
+                    </div>
+                </div>
+                <p class="instruction">Make a wish & click the flame!</p>
+            </div>
+        </section>
+
+        <!-- Scroll Gallery Scene -->
+        <div id="gallery-container">
+            <section class="gallery-section right">
+                <span class="bg-text">Love</span>
+                <div class="image-wrapper"><img src="assets/images/img1.png" alt="Memory 1"></div>
+            </section>
+            <section class="gallery-section left">
+                <span class="bg-text">Joy</span>
+                <div class="image-wrapper"><img src="assets/images/img2.png" alt="Memory 2"></div>
+            </section>
+            <section class="gallery-section right">
+                <span class="bg-text">Laughter</span>
+                <div class="image-wrapper"><img src="assets/images/img3.png" alt="Memory 3"></div>
+            </section>
+            <section class="gallery-section left">
+                <span class="bg-text">Together</span>
+                <div class="image-wrapper"><img src="assets/images/img4.png" alt="Memory 4"></div>
+            </section>
+            <section class="gallery-section right">
+                <span class="bg-text">Moments</span>
+                <div class="image-wrapper"><img src="assets/images/img5.png" alt="Memory 5"></div>
+            </section>
+            <section class="gallery-section left">
+                <span class="bg-text">Forever</span>
+                <div class="image-wrapper"><img src="assets/images/img6.png" alt="Memory 6"></div>
+            </section>
+            <section class="gallery-section right">
+                <span class="bg-text">Smile</span>
+                <div class="image-wrapper"><img src="assets/images/img7.png" alt="Memory 7"></div>
+            </section>
+            <section class="gallery-section left">
+                <span class="bg-text">Dream</span>
+                <div class="image-wrapper"><img src="assets/images/img8.png" alt="Memory 8"></div>
+            </section>
+            <section class="gallery-section right">
+                <span class="bg-text">Hope</span>
+                <div class="image-wrapper"><img src="assets/images/img9.png" alt="Memory 9"></div>
+            </section>
+            <section class="gallery-section left">
+                <span class="bg-text">You & Me</span>
+                <div class="image-wrapper"><img src="assets/images/img10.png" alt="Memory 10"></div>
+            </section>
+
+            <!-- Placeholder Text Section -->
+            <section class="message-section">
+                <div class="text-card">
+                    <h2>Our Story</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
+                        labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                        laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+                        voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
+                        non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                </div>
+            </section>
+
+            <section class="final-greeting">
+                <div class="greetings">
+                    <h2>To my wonderful wife...</h2>
+                    <p>Every moment with you is a gift. Here's to another year of love, laughter, and beautiful
+                        memories. Happy Birthday!</p>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+
+</html>
