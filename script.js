@@ -1,11 +1,22 @@
 document.addEventListener('DOMContentLoaded', () => {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Force scroll to top on refresh
-    if (history.scrollRestoration) {
+    // --- Scroll Reset (Aggressive Mobile Fix) ---
+    if ('scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
     }
+
+    // Explicitly force top on reload/close (Mobile Safari/Chrome support)
+    window.addEventListener('onbeforeunload', () => window.scrollTo(0, 0));
+    window.addEventListener('pagehide', () => window.scrollTo(0, 0));
+
+    // Force scroll to top immediately and after a small delay to override browser restoration
     window.scrollTo(0, 0);
+    setTimeout(() => {
+        window.scrollTo(0, 0);
+        document.body.scrollTop = 0; // For Safari
+        document.documentElement.scrollTop = 0; // For Chrome/Firefox
+    }, 20); // Small delay
 
     // Initial State: Locked Scroll
     document.body.style.overflow = 'hidden';
