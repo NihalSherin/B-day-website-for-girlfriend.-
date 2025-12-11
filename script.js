@@ -137,17 +137,39 @@ document.addEventListener('DOMContentLoaded', () => {
             delay: 1
         });
 
-        gsap.to('#intro-scene', {
-            opacity: 0,
+        // Show Scroll Hint
+        gsap.to('.scroll-hint', {
+            opacity: 1,
             duration: 1,
-            delay: 1.5,
-            pointerEvents: 'none',
-            onComplete: () => {
-                document.body.classList.add('unlocked');
-                document.body.style.overflow = 'auto'; // Unlock
-                initScrollAnimations();
-            }
+            delay: 2
         });
+
+        // Intro Scene Fade Out Control
+        // Instead of auto-fading, we fade out when scrolling starts
+        const introScene = document.getElementById('intro-scene');
+
+        // Unlock scroll immediately after cake animation
+        setTimeout(() => {
+            document.body.classList.add('unlocked');
+            document.body.style.overflow = 'auto';
+            initScrollAnimations();
+
+            // Setup scroll trigger to fade out intro
+            ScrollTrigger.create({
+                trigger: document.body,
+                start: "top top",
+                end: "+=500", // Fade out over 500px scroll
+                scrub: true,
+                onUpdate: (self) => {
+                    gsap.to(introScene, { opacity: 1 - self.progress, duration: 0.1, overwrite: true });
+                    gsap.to('.scroll-hint', { opacity: (1 - self.progress) * 0.8, duration: 0.1, overwrite: true }); // Fade hint too
+                    if (self.progress > 0.9) {
+                        introScene.style.pointerEvents = 'none'; // Ensure clicks pass through after fade
+                    }
+                }
+            });
+
+        }, 3000); // 3s delay to match animation timing
     });
 
 
@@ -203,15 +225,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 initialVars.y = 100;
             }
 
-            gsap.fromTo(img,
+            // Main Image Animation
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: img,
+                    start: "top 85%",
+                    end: "top 30%",
+                    scrub: 1.5,
+                }
+            });
+
+            tl.fromTo(img,
                 initialVars,
                 {
-                    scrollTrigger: {
-                        trigger: img,
-                        start: "top 85%",
-                        end: "top 30%",
-                        scrub: 1.5,
-                    },
                     x: 0,
                     y: 0,
                     scale: 1,
@@ -222,6 +248,30 @@ document.addEventListener('DOMContentLoaded', () => {
                     ease: "power2.out"
                 }
             );
+
+            // Caption Animation (After image is shown)
+            // We use a separate ScrollTrigger or just chain it?
+            // Since the main one has 'scrub', it's tied to scroll position.
+            // If we want it to verify "after image is shown", scrubbing implies it shows AS you scroll past.
+            // Let's add the caption reveal to the timeline.
+
+            const caption = img.querySelector('.caption-container');
+            const line = img.querySelector('.caption-line');
+
+            if (caption && line) {
+                tl.to(caption, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.5,
+                    ease: "power2.out"
+                }, "-=0.2"); // Overlap slightly
+
+                tl.to(line, {
+                    width: '50%',
+                    duration: 0.5,
+                    ease: "power2.out"
+                }, "-=0.3");
+            }
         });
 
         // Background Text Parallax
