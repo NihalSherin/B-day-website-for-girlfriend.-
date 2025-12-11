@@ -137,12 +137,10 @@ document.addEventListener('DOMContentLoaded', () => {
             delay: 1
         });
 
-        // Show Scroll Hint
-        gsap.to('.scroll-hint', {
-            opacity: 1,
-            duration: 1,
-            delay: 2
-        });
+        // Show Scroll Hint briefly
+        const hintTl = gsap.timeline({ delay: 2 });
+        hintTl.to('.scroll-hint', { opacity: 1, duration: 1 })
+            .to('.scroll-hint', { opacity: 0, duration: 1 }, "+=1"); // Visible for 1s then fade
 
         // Intro Scene Fade Out Control
         // Instead of auto-fading, we fade out when scrolling starts
@@ -162,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 scrub: true,
                 onUpdate: (self) => {
                     gsap.to(introScene, { opacity: 1 - self.progress, duration: 0.1, overwrite: true });
-                    gsap.to('.scroll-hint', { opacity: (1 - self.progress) * 0.8, duration: 0.1, overwrite: true }); // Fade hint too
+                    // Removed .scroll-hint scroll binding so it fades out independently
                     if (self.progress > 0.9) {
                         introScene.style.pointerEvents = 'none'; // Ensure clicks pass through after fade
                     }

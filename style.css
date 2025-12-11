@@ -349,10 +349,11 @@ body.unlocked {
 }
 
 /* Scroll Hint */
+/* Scroll Hint */
 .scroll-hint {
     position: fixed;
-    /* Fixed so it stays on screen until scroll */
-    bottom: 10%;
+    bottom: 15%;
+    /* Adjusted slightly up */
     left: 50%;
     transform: translateX(-50%);
     font-family: var(--font-body);
@@ -361,28 +362,13 @@ body.unlocked {
     letter-spacing: 3px;
     color: rgba(255, 255, 255, 0.7);
     opacity: 0;
+    /* Truly hidden now */
     text-transform: uppercase;
-    animation: pulse 2s infinite;
     z-index: 20;
     pointer-events: none;
 }
 
-@keyframes pulse {
-    0% {
-        opacity: 0.3;
-        transform: translateY(0);
-    }
-
-    50% {
-        opacity: 0.8;
-        transform: translateY(10px);
-    }
-
-    100% {
-        opacity: 0.3;
-        transform: translateY(0);
-    }
-}
+/* Animation removed to prevent auto-show */
 
 .image-wrapper:hover {
     transform: scale(1.05) rotate(0deg);
