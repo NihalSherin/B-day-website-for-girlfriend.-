@@ -307,6 +307,11 @@ body.unlocked {
     /* Above text */
     position: relative;
     /* For caption positioning */
+
+    /* Performance Optimizations */
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    perspective: 1000px;
 }
 
 /* Caption Container (Below Image) */

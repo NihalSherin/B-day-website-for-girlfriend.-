@@ -284,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     trigger: img,
                     start: "top 85%",
                     end: "top 30%",
-                    scrub: 1.5,
+                    scrub: 0.5, // Reduced from 1.5 for less 'laggy' feel
                 }
             });
 
