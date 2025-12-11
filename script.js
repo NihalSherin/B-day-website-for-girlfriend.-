@@ -11,12 +11,36 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = 'hidden';
     document.body.classList.remove('unlocked');
 
-    // Elements
+    // --- Elements ---
     const flame = document.getElementById('flame');
     const introScene = document.getElementById('intro-scene');
+    const music = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-toggle');
-    const bgMusic = document.getElementById('bg-music');
-    let isMusicPlaying = false;
+    const clickSound = document.getElementById('click-sound');
+    let isPlaying = false;
+
+    // --- Music Control Logic ---
+    function toggleMusic(forcePlay = false) {
+        if (forcePlay || !isPlaying) {
+            music.play().then(() => {
+                isPlaying = true;
+                musicBtn.textContent = '🎵';
+                musicBtn.style.opacity = '1';
+            }).catch(e => {
+                console.log("Autoplay prevented:", e);
+                // Fallback: Wait for any interaction to start music
+                document.addEventListener('click', () => toggleMusic(true), { once: true });
+            });
+        } else {
+            music.pause();
+            isPlaying = false;
+            musicBtn.textContent = '🔇';
+            musicBtn.style.opacity = '0.7';
+        }
+    }
+
+    musicBtn.addEventListener('click', () => toggleMusic());
+
 
     // --- Ambient Butterflies (Real Images) ---
     const butterflyImages = [
@@ -30,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function creatButterflies() {
         const container = document.getElementById('particles-container');
+        if (!container) return; // Guard clause
         for (let i = 0; i < 12; i++) {
             spawnButterfly(container);
         }
@@ -113,14 +138,26 @@ document.addEventListener('DOMContentLoaded', () => {
         .to('.instruction', { duration: 1, opacity: 0.8, y: 0, repeat: -1, yoyo: true });
 
 
-    // --- Interaction ---
+    // --- Interaction (Click Flame) ---
     flame.addEventListener('click', () => {
+        if (document.body.classList.contains('celebration-started')) return;
+        document.body.classList.add('celebration-started');
+
+        // Play Click Sound/Magic Sound
+        if (clickSound) {
+            clickSound.volume = 0.5;
+            clickSound.currentTime = 0;
+            clickSound.play().catch(e => console.log("SFX play failed", e));
+        }
+
+        // Ensure background music plays if it hasn't started
+        toggleMusic(true);
+
+        createRosePetals();
+
         gsap.killTweensOf('.instruction');
         gsap.to('.instruction', { opacity: 0, duration: 0.5 });
         gsap.to(flame, { scale: 0, opacity: 0, duration: 0.5 });
-
-        createRosePetals();
-        toggleMusic(true);
 
         gsap.to('.cake-container', {
             scale: 1.5,
@@ -138,13 +175,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // Show Scroll Hint briefly
+        // Timeline: Wait 2s -> Fade In 1s -> Show 1s -> Fade Out 1s
         const hintTl = gsap.timeline({ delay: 2 });
         hintTl.to('.scroll-hint', { opacity: 1, duration: 1 })
-            .to('.scroll-hint', { opacity: 0, duration: 1 }, "+=1"); // Visible for 1s then fade
-
-        // Intro Scene Fade Out Control
-        // Instead of auto-fading, we fade out when scrolling starts
-        const introScene = document.getElementById('intro-scene');
+            .to('.scroll-hint', { opacity: 0, duration: 1 }, "+=1");
 
         // Unlock scroll immediately after cake animation
         setTimeout(() => {
@@ -160,10 +194,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 scrub: true,
                 onUpdate: (self) => {
                     gsap.to(introScene, { opacity: 1 - self.progress, duration: 0.1, overwrite: true });
-                    // Removed .scroll-hint scroll binding so it fades out independently
-                    if (self.progress > 0.9) {
-                        introScene.style.pointerEvents = 'none'; // Ensure clicks pass through after fade
-                    }
                 }
             });
 
@@ -173,12 +203,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Rose Petals Effect ---
     function createRosePetals() {
-        const container = document.getElementById('intro-scene');
+        // Use document.body to ensure they are on top/visible regardless of container
+        const container = document.body;
         for (let i = 0; i < 40; i++) {
             const petal = document.createElement('div');
             petal.classList.add('rose-petal');
+
+            // Random start pos
             petal.style.left = Math.random() * 100 + '%';
-            petal.style.top = -50 + 'px';
+            petal.style.top = -10 + 'px'; // Start slightly above
+            petal.style.position = 'fixed';
+            petal.style.zIndex = '999';
+
             petal.style.backgroundColor = Math.random() > 0.5 ? '#E91E63' : '#FF4081';
             petal.style.transform = `rotate(${Math.random() * 360}deg)`;
             container.appendChild(petal);
@@ -247,12 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             );
 
-            // Caption Animation (After image is shown)
-            // We use a separate ScrollTrigger or just chain it?
-            // Since the main one has 'scrub', it's tied to scroll position.
-            // If we want it to verify "after image is shown", scrubbing implies it shows AS you scroll past.
-            // Let's add the caption reveal to the timeline.
-
+            // Caption Animation
             const caption = img.querySelector('.caption-container');
             const line = img.querySelector('.caption-line');
 
@@ -270,6 +301,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     ease: "power2.out"
                 }, "-=0.3");
             }
+        });
+
+        // Message Section Animation
+        gsap.from('.text-card', {
+            scrollTrigger: {
+                trigger: '.message-section',
+                start: "top 90%", // Trigger earlier on mobile
+                end: "top 20%",
+                scrub: 1
+            },
+            y: 50,
+            opacity: 0,
+            duration: 1
         });
 
         // Background Text Parallax
@@ -301,22 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Attempt Auto-play on Load (Best Effort)
+    toggleMusic(true);
 
-    // --- Audio Control ---
-    musicBtn.addEventListener('click', () => toggleMusic());
-
-    function toggleMusic(forcePlay = false) {
-        if (forcePlay || !isMusicPlaying) {
-            bgMusic.play().then(() => {
-                isMusicPlaying = true;
-                musicBtn.textContent = '🔊';
-                musicBtn.style.opacity = '1';
-            }).catch(e => console.log("Audio waiting for interaction", e));
-        } else {
-            bgMusic.pause();
-            isMusicPlaying = false;
-            musicBtn.textContent = '🎵';
-            musicBtn.style.opacity = '0.7';
-        }
-    }
 });
