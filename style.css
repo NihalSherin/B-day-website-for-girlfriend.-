@@ -100,11 +100,15 @@ body.unlocked {
 /* Aesthetic CSS Cake */
 .cake-container {
     position: relative;
-    width: 250px;
-    height: 250px;
+    width: 300px;
+    /* Increased width for candles */
+    height: 350px;
+    /* Increased height for text */
     display: flex;
+    flex-direction: column;
+    /* Stack cake and text */
     justify-content: center;
-    align-items: flex-end;
+    align-items: center;
     opacity: 0;
 }
 
@@ -193,13 +197,29 @@ body.unlocked {
 .candle {
     position: absolute;
     bottom: 145px;
-    left: 50%;
-    transform: translateX(-50%);
     width: 8px;
     height: 45px;
     background: repeating-linear-gradient(45deg, #fff, #fff 5px, #FFD700 5px, #FFD700 10px);
-    z-index: 2;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.candle-center {
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.candle-left {
+    left: 35%;
+    transform: translateX(-50%) scale(0.85);
+    /* Slightly smaller */
+    z-index: 1;
+}
+
+.candle-right {
+    left: 65%;
+    transform: translateX(-50%) scale(0.85);
+    z-index: 1;
 }
 
 .flame {
@@ -320,10 +340,12 @@ body.unlocked {
 
 .img-caption {
     font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.9);
+    color: #333;
+    /* Dark text for visibility */
     letter-spacing: 1px;
     text-transform: uppercase;
     font-size: 0.8rem;
+    font-weight: 600;
 }
 
 /* Scroll Hint */
