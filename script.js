@@ -40,7 +40,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }).catch(e => {
                 console.log("Autoplay prevented:", e);
                 // Fallback: Wait for any interaction to start music
-                document.addEventListener('click', () => toggleMusic(true), { once: true });
+                const enableAudio = () => {
+                    toggleMusic(true);
+                    document.removeEventListener('click', enableAudio);
+                    document.removeEventListener('touchstart', enableAudio);
+                    document.removeEventListener('keydown', enableAudio);
+                };
+                document.addEventListener('click', enableAudio);
+                document.addEventListener('touchstart', enableAudio); // Quicker on mobile
+                document.addEventListener('keydown', enableAudio);
             });
         } else {
             music.pause();
