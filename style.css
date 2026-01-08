@@ -1,7 +1,7 @@
 :root {
     --primary-color: #E91E63;
     --secondary-color: #FFD700;
-    --bg-color: #1a1a1a;
+    --bg-color: #000000;
     /* OLED True Black */
     --text-color: #ffffff;
     --font-heading: 'Great Vibes', cursive;
